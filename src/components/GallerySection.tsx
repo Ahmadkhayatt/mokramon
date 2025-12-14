@@ -5,11 +5,11 @@ const GallerySection = () => {
 
   const images = [
     {
-      url: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop',
+      url: 'https://natureconservancy-h.assetsadobe.com/is/image/content/dam/tnc/nature/en/photos/v/o/Volunteer_With_Plants_Sandy_Bressnar.jpg?crop=0%2C225%2C3861%2C2123&wid=1300&hei=715&scl=2.97',
       title: 'مساعدة المحتاجين',
     },
     {
-      url: 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&h=400&fit=crop',
+      url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXyEp3hYBUUJA_ICCBgAzF5kM1bgGu_9AgyA&s',
       title: 'العمل الخيري',
     },
     {
@@ -25,7 +25,7 @@ const GallerySection = () => {
       title: 'رعاية الأطفال',
     },
     {
-      url: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&h=400&fit=crop',
+      url: 'https://www.wellspan.org/_next/image?url=https%3A%2F%2Fwellspan.bynder.com%2Fm%2F36df501fcd2ba936%2Fwebimage-892779842.png%3Fv%3D73c815b333825e24e698f0513a16e22dd296b3d4&w=3840&q=75',
       title: 'بناء المستقبل',
     },
   ];
@@ -52,7 +52,7 @@ const GallerySection = () => {
               />
               {/* Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-purple-deep/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
+
               {/* Title */}
               <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                 <h3 className="text-primary-foreground font-bold text-lg">{image.title}</h3>

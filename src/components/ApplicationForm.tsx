@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,43 +39,50 @@ const ApplicationForm = () => {
     setFormData(prev => ({ ...prev, requestType: value }));
   };
 
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Create email body
-    const emailBody = `
-الاسم الثلاثي: ${formData.fullName}
-اسم الأم: ${formData.motherName}
-منطقة التولد: ${formData.birthPlace}
-تاريخ التولد: ${formData.birthDate}
-رقم الهاتف: ${formData.phone}
-البريد الإلكتروني: ${formData.email}
-رقم جواز السفر: ${formData.passport || 'غير متوفر'}
-الشهادات: ${formData.certificates}
-المهارات: ${formData.skills}
-الخبرات: ${formData.experience}
-العمل الحالي: ${formData.currentJob}
-نوع الطلب: ${formData.requestType}
-تفاصيل الطلب: ${formData.requestDetails}
-    `.trim();
+    try {
+      // Replace these with your actual EmailJS service ID, template ID, and public key
+      // You can also use environment variables like import.meta.env.VITE_EMAILJS_SERVICE_ID
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
 
-    // Create mailto link
-    const mailtoLink = `mailto:amgh1429@gmail.com?subject=طلب جديد من موقع مكرمون - ${formData.requestType}&body=${encodeURIComponent(emailBody)}`;
-    
-    // Open email client
-    window.location.href = mailtoLink;
+      // Prepare the template parameters directly from formData
+      // Ensure your EmailJS template uses variables matching these keys:
+      // {{fullName}}, {{motherName}}, {{birthPlace}}, {{birthDate}}, {{phone}}, 
+      // {{email}}, {{passport}}, {{certificates}}, {{skills}}, {{experience}}, 
+      // {{currentJob}}, {{requestType}}, {{requestDetails}}
+      const templateParams = {
+        ...formData,
+        // Add any extra parameters if needed, e.g., to_email: 
+      };
 
-    // Simulate submission delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
+      await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        publicKey
+      );
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-
-    toast({
-      title: language === 'ar' ? 'تم الإرسال' : 'Submitted',
-      description: t('successMessage'),
-    });
+      setIsSubmitted(true);
+      toast({
+        title: language === 'ar' ? 'تم الإرسال' : 'Submitted',
+        description: t('successMessage'),
+      });
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+      toast({
+        title: language === 'ar' ? 'خطأ في الإرسال' : 'Submission Error',
+        description: language === 'ar' ? 'حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.' : 'An error occurred while sending the request. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const requestTypes = [
